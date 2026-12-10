@@ -94,7 +94,7 @@ export default function RegisterPage() {
 
       <div className="relative w-full max-w-[1240px]">
         <header className="mb-5 flex items-center justify-between px-1 text-white sm:mb-7">
-          <Link href="/" aria-label="Northstar home" className="flex items-center gap-3">
+          <Link href="/" aria-label="Careerly home" className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-400 to-indigo-500 shadow-lg shadow-indigo-950/40">
               <svg
                 aria-hidden="true"
@@ -114,7 +114,7 @@ export default function RegisterPage() {
               </svg>
             </span>
             <span className="text-[17px] font-semibold tracking-tight">
-              northstar<span className="text-violet-300">.</span>
+              Careerly<span className="text-violet-300">.</span>
             </span>
           </Link>
           <p className="hidden text-sm text-slate-400 sm:block">

@@ -123,7 +123,7 @@ export default function SideBar() {
         }`}
       >
         <Link
-          aria-label="Northstar dashboard"
+          aria-label="Careerly dashboard"
           className="flex min-w-0 items-center gap-3"
           href="/user_dashboard"
         >
@@ -148,7 +148,7 @@ export default function SideBar() {
           {!isCollapsed && (
             <span className="min-w-0 transition-opacity duration-200">
               <span className="block truncate text-[15px] font-semibold tracking-tight text-white">
-                northstar<span className="text-violet-300">.</span>
+                Careerly<span className="text-violet-300">.</span>
               </span>
               <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.17em] text-slate-500">
                 Career workspace

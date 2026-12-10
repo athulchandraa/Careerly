@@ -16,7 +16,7 @@ type SortOrder = "newest" | "oldest" | "title-asc" | "title-desc";
 const initialNotes: Note[] = [
   {
     id: 1,
-    title: "Interview prep — Northstar",
+    title: "Interview prep — Careerly",
     content:
       "Review the product design case study and prepare a few questions about the team’s research process. Remember to share the accessibility audit.",
     createdAt: "2026-12-09T14:30:00",
@@ -162,7 +162,7 @@ export default function NotesPage() {
           {/* Mobile workspace label */}
           <div className="mb-8 flex items-center justify-between md:hidden">
             <span className="text-base font-semibold tracking-tight text-slate-900">
-              northstar<span className="text-violet-600">.</span>
+              Careerly<span className="text-violet-600">.</span>
             </span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">
               Career workspace

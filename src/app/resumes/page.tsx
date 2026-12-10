@@ -26,7 +26,7 @@ const resumes: Resume[] = [
     summary:
       "Product designer who turns complex problems into thoughtful, accessible digital experiences. Enjoys partnering closely with research and engineering teams to bring ideas to life.",
     experience:
-      "Product Designer · Northstar Labs\n2023 — Present\nLed end-to-end design for key product experiences, improving onboarding and helping teams make clearer, user-centered decisions.",
+      "Product Designer · Careerly Labs\n2023 — Present\nLed end-to-end design for key product experiences, improving onboarding and helping teams make clearer, user-centered decisions.",
     education:
       "B.A. Interaction Design\nCalifornia College of the Arts",
     skills: ["Product design", "Figma", "Prototyping", "Design systems", "Research"],
@@ -258,7 +258,7 @@ export default function ResumesPage() {
           {/* Mobile workspace label */}
           <div className="mb-8 flex items-center justify-between md:hidden">
             <span className="text-base font-semibold tracking-tight text-slate-900">
-              northstar<span className="text-violet-600">.</span>
+              Careerly<span className="text-violet-600">.</span>
             </span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">
               Career workspace

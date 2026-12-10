@@ -82,7 +82,7 @@ export default function SettingsPage() {
           {/* Mobile workspace label */}
           <div className="mb-8 flex items-center justify-between md:hidden">
             <span className="text-base font-semibold tracking-tight text-slate-900">
-              northstar<span className="text-violet-600">.</span>
+              Careerly<span className="text-violet-600">.</span>
             </span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">
               Career workspace
