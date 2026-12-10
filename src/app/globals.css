@@ -1,1 +1,122 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-slate-50: #111526;
+  --color-slate-100: #191e31;
+  --color-slate-200: #293149;
+  --color-slate-300: #3a455d;
+  --color-slate-400: #8793aa;
+  --color-slate-500: #a4afc2;
+  --color-slate-600: #bdc6d6;
+  --color-slate-700: #d1d8e6;
+  --color-slate-800: #e0e6f0;
+  --color-slate-900: #eff2f8;
+  --color-slate-950: #f8fafc;
+  --color-violet-50: #211d39;
+  --color-violet-100: #2b2549;
+  --color-violet-200: #3b315d;
+  --color-indigo-50: #1d203b;
+  --color-indigo-100: #282b4b;
+  --color-cyan-50: #12313a;
+  --color-cyan-100: #17404a;
+  --color-blue-50: #172a43;
+  --color-blue-100: #203855;
+  --color-emerald-50: #152e2a;
+  --color-emerald-100: #1d4037;
+  --color-amber-50: #382d17;
+  --color-amber-100: #4a391b;
+  --color-orange-50: #3a281c;
+  --color-orange-100: #4a3322;
+  --color-rose-50: #3c202c;
+  --color-rose-100: #4a2532;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0c1020;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] [class*="bg-white/"] {
+  background-color: #171b2e !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#f5f6fb]"] {
+  background-color: #0c1020 !important;
+}
+
+html[data-theme="dark"] [data-theme-preview="light"] {
+  background-color: #fff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] [data-theme-preview="dark"] {
+  background-color: #171b2e !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .border-white {
+  border-color: rgb(255 255 255 / 8%) !important;
+}
+
+html[data-font="sans"] body {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+html[data-font="serif"] body {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+html[data-font="mono"] body {
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+}
+
+html[data-font-size="small"] {
+  font-size: 15px;
+}
+
+html[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+@keyframes profile-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes profile-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

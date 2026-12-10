@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
+import { AppPreferencesProvider } from "@/components/AppPreferences";
 
 
 const geistSans = Geist({
@@ -23,11 +24,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="light"
+      data-font="sans"
+      data-font-size="medium"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CustomCursor/>
+        <AppPreferencesProvider>
+          <CustomCursor />
           {children}
+        </AppPreferencesProvider>
       </body>
     </html>
   );
