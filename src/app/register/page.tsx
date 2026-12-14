@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 
 type ButtonPosition = "center" | "left" | "right";
@@ -9,8 +10,20 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [buttonPosition, setButtonPosition] = useState<ButtonPosition>("center");
-  const [selectedImage, setSelectedImage] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null)
   const [formMessage, setFormMessage] = useState("");
+  const[formData,setFormData]=useState({
+    name:"",
+    email:"",
+    phone:"",
+    date_of_birth:"",
+    password:""
+  })
+
+  //Navigation
+  const router=useRouter()
+
+  const [loading,setLoading]=useState(false)
 
   // Keep the register action unavailable until both password entries match.
   const passwordsMatch =
@@ -20,7 +33,7 @@ export default function RegisterPage() {
 
   // Show the selected optional image name without uploading or storing the file.
   function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
-    setSelectedImage(event.target.files?.[0]?.name ?? "");
+    setSelectedImage(event.target.files?.[0] ?? null);
   }
 
   // Update password state and recenter the button when the new value completes a match.
@@ -62,7 +75,7 @@ export default function RegisterPage() {
   }
 
   // Validate locally and provide demo feedback; no registration request is made.
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit=async(event: FormEvent<HTMLFormElement>)=> {
     event.preventDefault();
 
     if (!passwordsMatch) {
@@ -70,9 +83,44 @@ export default function RegisterPage() {
       return;
     }
 
-    //API CALLING FOR STORE USER DATA
+    const data=new FormData(event.currentTarget);
+
+    if(selectedImage){
+      data.set("profile_image",selectedImage)
+    }
+
+    console.log([...data.entries()]);
     
-  }
+
+    try{
+      setLoading(true)
+
+      const response=await fetch("/api/auth/register",{
+        method:"POST",
+        body:data,
+      })
+
+      const result=await response.json()
+
+      if(!response.ok){
+        alert(result.message)
+        return;
+      }
+
+      alert("Account Created Successfully")
+      if(response.status==201){
+        router.push('/login')
+      }
+      
+
+    }catch(error){
+      console.log(error);
+      alert("Something went Wrong...")
+    }finally{
+      setLoading(false)
+    }
+
+  };
 
   const buttonPositionClass =
     buttonPosition === "center"
@@ -345,6 +393,8 @@ export default function RegisterPage() {
                 </div>
               </div>
 
+              {/* PROFILE IMAGE */}
+
               <div>
                 <label
                   htmlFor="profile-image"
@@ -378,7 +428,7 @@ export default function RegisterPage() {
                 </div>
                 {selectedImage && (
                   <p className="mt-1.5 truncate text-[11px] text-slate-400">
-                    Selected: {selectedImage}
+                    Selected: {selectedImage.name}
                   </p>
                 )}
               </div>

@@ -1,16 +1,49 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LoginPage() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [message, setMessage] = useState("");
+  const [loginData,setLoginData]=useState({
+    email:"",password:""
+  })
+
+  const router=useRouter()
 
   // Keep this demo sign-in local; submitting never contacts an authentication service.
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("This demo is ready to go — sign-in will be available soon.");
+    handleLoginBtn()
+  }
+
+
+  //handlling Login Btn
+  const handleLoginBtn=async()=>{
+    const response = await fetch("/api/auth/login", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    email:loginData.email,
+    password:loginData.password
+  })
+});
+
+const result = await response.json();
+
+if (!response.ok) {
+  alert(result.message);
+  return;
+}
+
+alert("Login successful!");
+
+console.log(result);
+router.push("/user_dashboard");
   }
 
   return (
@@ -227,6 +260,7 @@ export default function LoginPage() {
                     autoComplete="email"
                     className="h-full min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     id="email"
+                    onChange={(e)=>setLoginData({...loginData,email:e.target.value})}
                     name="email"
                     placeholder="you@example.com"
                     required
@@ -276,6 +310,7 @@ export default function LoginPage() {
                     className="h-full min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     id="password"
                     name="password"
+                    onChange={(e)=>setLoginData({...loginData,password:e.target.value})}
                     placeholder="Enter your password"
                     required
                     type={isPasswordVisible ? "text" : "password"}
